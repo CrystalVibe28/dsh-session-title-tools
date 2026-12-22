@@ -16,7 +16,6 @@ window.__ModuleLoader__.load({
     const DEFAULT_TARGET_CJK_CHARACTERS = 10
 
     const en = {
-      tabLabel: 'Session title',
       title: 'Session title generation',
       intro: "Manage DSH's native session-title generation: model, prompt length, and mode. Changes are written to the native settings.",
       modeTitle: 'Generation mode',
@@ -64,7 +63,6 @@ window.__ModuleLoader__.load({
     }
 
     const zh = {
-      tabLabel: '会话标题',
       title: '会话标题生成',
       intro: '管理 DSH 原生的会话标题生成：模型、提示词长度与生成模式。变更会直接写入原生设置。',
       modeTitle: '生成模式',
@@ -112,7 +110,6 @@ window.__ModuleLoader__.load({
     }
 
     const zhTW = {
-      tabLabel: '會話標題',
       title: '會話標題生成',
       intro: '管理 DSH 原生的會話標題生成：模型、提示詞長度與生成模式。變更會直接寫入原生設定。',
       modeTitle: '生成模式',
@@ -297,7 +294,7 @@ window.__ModuleLoader__.load({
       // switch, which the native Plugins page shows as well.
       const refreshMode = useCallback(async () => {
         try {
-          const response = await ctx.remote.pluginManager.listBundles()
+          const response = await ctx.remote.pluginManager.listBundles({})
           if (!response.ok) return undefined
           const bundle = response.value.find(candidate => candidate.name === EXPERIMENTAL_BUNDLE)
           if (bundle === undefined) {
@@ -618,14 +615,6 @@ window.__ModuleLoader__.load({
 
         ctx.effect(() => ctx.configForms.whileServed([ENTRY_ID], () => {
           const disposers = [
-            ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-              name: 'settings.plugins.tab',
-              id: 'session-title',
-              order: 60,
-              label: () => t('tabLabel'),
-              locale: NS,
-              inject: injectFace,
-            }, SessionTitlePage)),
             ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
               name: 'plugins.row.config',
               key: '@crystalvibe28/dsh-session-title-tools#session-title-tools',
