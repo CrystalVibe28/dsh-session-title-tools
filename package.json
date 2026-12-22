@@ -1,6 +1,6 @@
 {
   "name": "@crystalvibe28/dsh-session-title-tools",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "description": "Read and rename the current session title with DSH's native title rules, and manage DSH native session-title generation",
   "keywords": [
@@ -27,7 +27,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.3 <0.3.0"
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"
@@ -41,7 +41,6 @@
       "inject": [
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-settings-plugins",
         "@deepseek-ai/dsh-client-ui-plugin-manager",
         "@deepseek-ai/dsh-api-remotes"
       ]
